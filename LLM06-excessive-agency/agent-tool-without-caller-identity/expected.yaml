@@ -1,0 +1,15 @@
+# Fixtures taken from the detector's unit tests (DepsDoctor AgentToolWithoutCallerIdentityDetectorTest), added for xygeni-product-backlog#3162.
+# REQUIRES A CONVENTION PROFILE: the detector reads how the application establishes who is calling from the profile
+# (identitySources yielding caller_identity); without one it reports nothing. profile.json is a hand-written profile.
+# Run it on this folder with:
+#   xygeni ai -d <this folder> --ai-mode stored --ai-context-file profile.json -f json -o out.json
+# Without --ai-context-file the scan finds nothing, by design. Confirmed against Xygeni 6.24.0 (1 finding).
+fail:
+  - detector: agent-tool-without-caller-identity
+    file: bad_python_langchain_login_required/app/tools.py
+    owaspLlm: "LLM06:2025"
+    severity: high
+    explanation: "The LangChain tool get_invoices reads db.invoices keyed by the model-chosen customer_id; the caller's identity never reaches the query, although the chat view that runs the agent is @login_required (BOLA through the agent)."
+pass:
+  - file: good_python_langchain_caller_from_config/app/tools.py
+    explanation: "The tool scopes the query to config['configurable']['user_id'], the caller the view put into the run config."

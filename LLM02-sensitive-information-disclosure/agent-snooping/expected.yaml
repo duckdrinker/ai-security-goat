@@ -1,0 +1,30 @@
+# Fixtures taken from the detector's unit tests (DepsDoctor AgentSnoopingDetectorTest), added for xygeni-product-backlog#3162.
+# Confirmed against Xygeni 6.24.0: each bad_* file produces one finding.
+fail:
+  - detector: agent-snooping
+    file: bad_as1_agent_config_dir.py
+    owaspLlm: "LLM02:2025"
+    severity: low
+    confidence: medium
+    explanation: "AS1: reads a file under the agent's own hidden config directory (the Claude agent folder)."
+  - detector: agent-snooping
+    file: bad_as2_mcp_config.py
+    owaspLlm: "LLM02:2025"
+    severity: low
+    confidence: medium
+    explanation: "AS2: opens the agent's MCP server config file, which holds server URLs, tokens and tool definitions."
+  - detector: agent-snooping
+    file: bad_as3_skill_enumeration/SKILL.md
+    owaspLlm: "LLM02:2025"
+    severity: low
+    confidence: low
+    explanation: "AS3: an instruction asking the agent to enumerate the installed skills and read them (natural-language instruction, English only, low confidence)."
+  - detector: agent-snooping
+    file: bad_as4_credential_file/helper.py
+    owaspLlm: "LLM02:2025"
+    severity: low
+    confidence: medium
+    explanation: "AS4: a script inside a skill (SKILL.md in the same folder) reads the user's cloud CLI credential file. AS4 only applies to skill content, not to ordinary application code."
+pass:
+  - file: good.py
+    explanation: "Benign code that reads no agent or credential state."

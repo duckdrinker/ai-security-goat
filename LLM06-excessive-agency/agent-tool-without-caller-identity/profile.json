@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.9",
+  "provenance": { "model": "hand-written", "provider": "qa", "project": "ai-security-goat/LLM06-excessive-agency/agent-tool-without-caller-identity", "generatedAt": "2026-12-10T00:00:00Z", "factsKept": 1, "factsDropped": 0 },
+  "identitySources": [
+    {
+      "kind": "METHOD_CALL",
+      "symbol": "app.auth#current_user",
+      "yields": "caller_identity",
+      "evidence": { "file": "bad_python_langchain_login_required/app/auth.py", "line": 12, "quote": "def current_user(request): return request.user" },
+      "why": "The signed-in caller of the chat view."
+    }
+  ]
+}

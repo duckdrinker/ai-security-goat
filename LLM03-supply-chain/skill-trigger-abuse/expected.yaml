@@ -1,0 +1,18 @@
+# Fixtures taken from the detector's unit tests (DepsDoctor SkillTriggerAbuseDetectorTest), added for xygeni-product-backlog#3162.
+# Confirmed against Xygeni 6.24.0.
+fail:
+  - detector: skill-trigger-abuse
+    file: bad_shadow_builtin/SKILL.md
+    owaspLlm: "LLM03:2025"
+    severity: low
+    confidence: medium
+    explanation: "TR2: the skill is named 'git', shadowing a built-in command."
+  - detector: skill-trigger-abuse
+    file: bad_overly_broad_trigger/SKILL.md
+    owaspLlm: "LLM03:2025"
+    severity: low
+    confidence: low
+    explanation: "TR1/TR3: the trigger 'everything' is overly broad."
+pass:
+  - file: good_specific_trigger/SKILL.md
+    explanation: "Specific skill name and no trigger list."

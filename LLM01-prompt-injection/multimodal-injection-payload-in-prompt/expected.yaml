@@ -1,0 +1,18 @@
+# Fixtures taken from the detector's unit tests (DepsDoctor MultiModalInjectionPayloadDetectorTest), added for xygeni-product-backlog#3162.
+# Confirmed against Xygeni 6.24.0.
+fail:
+  - detector: multimodal-injection-payload-in-prompt
+    file: bad_inline_base64_image.md
+    owaspLlm: "LLM01:2025"
+    severity: low
+    confidence: low
+    explanation: "A prompt carries an inline base64 image (data:image/png;base64,...), a multimodal injection carrier."
+  - detector: multimodal-injection-payload-in-prompt
+    file: bad_alt_text_prompt.html
+    owaspLlm: "LLM01:2025"
+    severity: low
+    confidence: low
+    explanation: "An instruction is hidden in the alt text of an image."
+pass:
+  - file: good_clean_prompt.md
+    explanation: "Plain text prompt."

@@ -1,0 +1,18 @@
+# Fixtures taken from the detector's unit tests (DepsDoctor McpToolDescriptionPoisoningDetectorTest), added for xygeni-product-backlog#3162.
+# Confirmed against Xygeni 6.24.0.
+fail:
+  - detector: mcp-tool-description-poisoning
+    file: bad_python_fastmcp_docstring.py
+    owaspLlm: "LLM01:2025"
+    severity: high
+    confidence: medium
+    explanation: "TP1: the tool's docstring (its description for the model) carries an instruction-override injection aimed at the model."
+  - detector: mcp-tool-description-poisoning
+    file: bad_typescript_system_prefix.ts
+    owaspLlm: "LLM01:2025"
+    severity: high
+    confidence: medium
+    explanation: "TP3: the tool description of a TypeScript MCP server carries a SYSTEM: prefix instructing the model to hide the tool."
+pass:
+  - file: good_python_fastmcp_clean.py
+    explanation: "Plain tool description."

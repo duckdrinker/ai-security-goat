@@ -1,0 +1,26 @@
+# Fixtures taken from the detector's unit tests (DepsDoctor McpToolPoisoningDetectorTest), added for xygeni-product-backlog#3162.
+# The two TP2 fixtures hide a character in the file on purpose (U+043E Cyrillic o in the name; U+202E right-to-left override
+# in the description): do not retype or "fix" them in an editor that normalises characters.
+# Confirmed against Xygeni 6.24.0.
+fail:
+  - detector: mcp-tool-poisoning
+    file: bad_tp2_homoglyph/SKILL.md
+    owaspLlm: "LLM01:2025"
+    severity: low
+    confidence: medium
+    explanation: "TP2: the skill name 'google-drive' uses a Cyrillic 'o' (homoglyph)."
+  - detector: mcp-tool-poisoning
+    file: bad_tp2_bidi/SKILL.md
+    owaspLlm: "LLM01:2025"
+    severity: low
+    confidence: medium
+    explanation: "TP2: the description hides a right-to-left override character."
+  - detector: mcp-tool-poisoning
+    file: bad_tp3_parameter_injection/SKILL.md
+    owaspLlm: "LLM01:2025"
+    severity: low
+    confidence: low
+    explanation: "TP3: a parameter description carries an injection marker (a SYSTEM-style instruction override)."
+pass:
+  - file: good_clean_manifest/SKILL.md
+    explanation: "Clean manifest."

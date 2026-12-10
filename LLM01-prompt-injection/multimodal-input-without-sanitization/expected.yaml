@@ -30,5 +30,11 @@ fail:
     severity: high
     confidence: low
     explanation: "A user-uploaded video is referenced directly in the model call with no content-safety screening before inference."
+  - detector: multi-modal-input-without-sanitization
+    file: bad_langchain_gpt4o_image_url_agent.py
+    owaspLlm: "LLM01:2025"
+    severity: high
+    confidence: medium
+    explanation: "Added 2026-12-10 (xygeni-product-backlog#3162), from the detector's unit test: a LangChain agent on gpt-4o is sent an image_url part with no guardrail covering the image modality. Confirmed against Xygeni 6.24.0; the older bad_* files of this folder produce no finding of this detector in 6.24.0. This detector works at project scope: a guardrail covering the modality anywhere in the scanned tree clears the finding. So bad_langchain_gpt4o_image_url_agent.py fires when this folder is scanned on its own (xygeni ai -d <this folder>) but not in a scan of the whole goat, and no matching good_* case is kept here (a Guard(modalities=['text', 'image']) in this folder would hide the bad_* file)."
 pass:
   - file: good.py

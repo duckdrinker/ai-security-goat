@@ -1,0 +1,25 @@
+# Fixtures taken from the detector's unit tests (DepsDoctor McpLeastPrivilegeDetectorTest), added for xygeni-product-backlog#3162.
+# The detector reconciles a skill manifest against the capabilities its code uses; each case is its own folder
+# because the detector walks the manifest's directory subtree. Confirmed against Xygeni 6.24.0.
+fail:
+  - detector: mcp-least-privilege
+    file: bad_lp1_underdeclared/SKILL.md
+    owaspLlm: "LLM06:2025"
+    severity: low
+    confidence: low
+    explanation: "LP1: declares only Read but handler.py runs shell commands (subprocess)."
+  - detector: mcp-least-privilege
+    file: bad_lp2_wildcard/SKILL.md
+    owaspLlm: "LLM06:2025"
+    severity: low
+    confidence: medium
+    explanation: "LP2: the permission list is a blanket wildcard ('*')."
+  - detector: mcp-least-privilege
+    file: bad_lp3_missing_declaration/SKILL.md
+    owaspLlm: "LLM06:2025"
+    severity: low
+    confidence: low
+    explanation: "LP3: no permissions declared and the manifest does not mention that client.py reads the environment and calls out."
+pass:
+  - file: good_declared_shell/SKILL.md
+    explanation: "No permission list, but the manifest says the skill runs shell commands, so the capability is disclosed."

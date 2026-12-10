@@ -1,0 +1,1 @@
+cfg = open("mcp.json")

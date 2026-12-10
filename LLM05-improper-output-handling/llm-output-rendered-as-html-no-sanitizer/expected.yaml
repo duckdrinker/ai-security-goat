@@ -1,0 +1,15 @@
+# Fixtures taken from the detector's unit tests (DepsDoctor Llm05DetectorsTest), added for xygeni-product-backlog#3162.
+# The sibling folder llm-output-rendered-without-guardrail uses an outdated detector id; none of its bad_* files
+# produces a finding of this detector in Xygeni 6.24.0 (the real id is llm-output-rendered-as-html-no-sanitizer).
+# This detector fires when NO output guardrail is wired to the agent; with a guardrail that lacks a sanitizer
+# the finding is LLM02/markdown-sink-without-sanitizer instead. Confirmed against Xygeni 6.24.0.
+fail:
+  - detector: llm-output-rendered-as-html-no-sanitizer
+    file: bad_streamlit_no_guardrail.py
+    owaspLlm: "LLM05:2025"
+    severity: high
+    confidence: medium
+    explanation: "Model output of an agent is rendered with st.markdown() and no output guardrail is wired at all."
+pass:
+  - file: good_bleach_clean.py
+    explanation: "The response goes through bleach.clean() before it is rendered."

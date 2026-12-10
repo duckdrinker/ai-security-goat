@@ -1,0 +1,16 @@
+# Fixtures taken from the detector's unit tests (DepsDoctor Llm02DetectorsTest), added for xygeni-product-backlog#3162.
+# Dedup rule: this detector fires only when an output guardrail is PRESENT but has no markdown sanitizer.
+# With no output guardrail at all, the finding belongs to LLM05/llm-output-rendered-as-html-no-sanitizer.
+# Confirmed against Xygeni 6.24.0.
+fail:
+  - detector: markdown-sink-without-sanitizer
+    file: bad_streamlit_guardrail_without_sanitizer.py
+    owaspLlm: "LLM02:2025"
+    severity: high
+    confidence: medium
+    explanation: "Model output is rendered with st.markdown(); an OutputGuardrail is wired but carries no markdown_sanitizer capability."
+pass:
+  - file: good_bleach_clean.py
+    explanation: "The response goes through bleach.clean() before it is rendered."
+  - file: good_static_content.py
+    explanation: "The sink is fed static content, not model output."
